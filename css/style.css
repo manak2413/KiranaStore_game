@@ -57,3 +57,51 @@
   .keys { font-size: 14px; opacity: .75; margin-top: 6px; }
   @media (max-height: 430px) { #avatar { width: 54px; height: 54px; } #coins { font-size: 22px; } #joy { width: 120px; height: 120px; } #joy .u, #joy .d { left: 51px; } #joy .l, #joy .r { top: 51px; } #knob { width: 52px; height: 52px; margin: -26px 0 0 -26px; } .card { padding: 10px 16px 12px; } .card ol { font-size: 15px; margin: 4px 0 8px; } .card h1 { font-size: 26px; } }
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+
+/* MOBILE + TABLET RESPONSIVE UPDATE */
+html, body { width: 100%; min-width: 0; min-height: 100%; }
+#c { width: 100vw; height: 100dvh; height: 100vh; }
+#hud { width: 100%; height: 100%; }
+
+/* On touch devices, remove the fixed blue joystick. The player can drag
+   anywhere on the game world to move instead. */
+@media (pointer: coarse) {
+  #joy { display: none !important; }
+  #c { touch-action: none; }
+}
+
+@media (max-width: 760px) {
+  #profile { left: max(7px, env(safe-area-inset-left, 0px)); top: max(7px, env(safe-area-inset-top, 0px)); transform: scale(.78); transform-origin: top left; }
+  #top-right { right: max(7px, env(safe-area-inset-right, 0px)); top: max(7px, env(safe-area-inset-top, 0px)); gap: 6px; transform: scale(.82); transform-origin: top right; }
+  #lv { height: 38px; padding: 0 12px 0 10px; font-size: 17px; gap: 5px; }
+  #lv .star { font-size: 21px; }
+  #pausebtn { width: 42px; height: 42px; }
+  #hint { bottom: max(12px, env(safe-area-inset-bottom, 0px)); max-width: 86vw; font-size: 13px; padding: 5px 10px; border-radius: 12px; }
+  #toast { font-size: clamp(17px, 4.5vw, 24px); padding: 5px 14px; top: 18%; }
+  .card { width: min(390px, 94vw); max-height: 88dvh; padding: 14px 14px 16px; border-width: 3px; border-radius: 20px; }
+  .card img { width: 72px; height: 72px; }
+  .card h1 { font-size: clamp(24px, 7vw, 30px); }
+  .card p, .card ol { font-size: 14px; }
+  .btn { font-size: 21px; padding: 6px 28px; }
+  .keys { font-size: 12px; }
+}
+
+@media (max-width: 420px) {
+  #profile { transform: scale(.68); }
+  #top-right { transform: scale(.72); }
+  #hint { max-width: 90vw; font-size: 12px; }
+  .overlay { padding: 10px; }
+  .card { padding: 11px 12px 13px; }
+  .card ol { padding-left: 19px; line-height: 1.2; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #profile { transform: scale(.62); }
+  #top-right { transform: scale(.72); }
+  #hint { bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
+  .card { max-height: 94dvh; padding: 8px 14px; }
+  .card img { width: 54px; height: 54px; }
+  .card h1 { font-size: 23px; }
+  .card ol { font-size: 13px; margin: 4px 0 7px; }
+}
