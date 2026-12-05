@@ -40,3 +40,13 @@ NEW 3D HEAD UPDATE:
 - index.html loads face_model.js before game.js.
 - In js/game.js only the player head section, the manakHead() helper and the player skin colour were changed.
 - To hide a part: head.add(manakHead(["Mustache"])). Head size: MANAK_SIZE.
+
+LOADING + HOME SCREEN UPDATE:
+- js/intro.js + css/intro.css: scooter loading screen, home screen, Play Game button.
+- Loading ka time: LOAD_SECONDS (js/intro.js).
+- Player ke kapde: PLAYER_LOOK (js/game.js).
+
+V3 UPDATE: Wardrobe (js/shop.js), Levels, VIP customer (Level 3+), Auto Helper (50,000 coins, gulabi gola),
+phone par joystick neeche beech me, naya phone HUD.
+
+V4: 100 levels (tick/taala), purana level alert, VIP aur shuru ka text hataya, gole door kono me, phone HUD chhota, speed behtar.
